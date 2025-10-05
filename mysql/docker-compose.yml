@@ -1,0 +1,20 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongo
+    restart: always
+    env_file:
+      - .env.example
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - arquitetura
+
+volumes:
+  mongo_data:
+
+networks:
+  arquitetura:
+    driver: bridge
