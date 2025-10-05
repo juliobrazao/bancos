@@ -1,0 +1,9 @@
+services:
+  api:
+    image: clue/json-server
+    container_name: api
+    volumes:
+      - ./db.json:/data/db.json
+    ports:
+      - "3000:80"
+    command: ["--watch", "/data/db.json"]

@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e  # Stop script if any command fails
 
-# Define a shared Docker network name
 NETWORK_NAME="arquitetura"
 
 echo "🔍 Checking if Docker network '$NETWORK_NAME' exists..."
@@ -24,5 +23,11 @@ echo "🍃 Starting MongoDB service..."
   docker compose up -d --build
 )
 
-echo "🚀 All database services are up and running!"
+echo "🧩 Starting JSON Server service..."
+(
+  cd api
+  docker compose up -d --build
+)
+
+echo "🚀 All services are up and running!"
 docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
