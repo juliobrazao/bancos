@@ -29,5 +29,11 @@ echo "🧩 Starting JSON Server service..."
   docker compose up -d --build
 )
 
+echo "🗄️ Starting MinIO file server service..."
+(
+  cd files
+  docker compose up -d --build
+)
+
 echo "🚀 All services are up and running!"
 docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"

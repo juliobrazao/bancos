@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🛑 Stopping MySQL, MongoDB and API containers..."
+echo "🛑 Stopping MySQL, MongoDB, File Server and API containers..."
 
 # Stop both services if they exist
 (
@@ -11,6 +11,11 @@ echo "🛑 Stopping MySQL, MongoDB and API containers..."
 
 (
   cd mongodb
+  docker compose down -v --remove-orphans || true
+)
+
+(
+  cd files
   docker compose down -v --remove-orphans || true
 )
 
